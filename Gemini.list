@@ -2,20 +2,23 @@
 # AUTHOR: ShaunPei
 # REPO: https://github.com/ShaunPei/surge
 # UPDATED: 2026-12-11
-# DOMAIN: 20
-# DOMAIN-SUFFIX: 7
-# TOTAL: 27
+# DOMAIN: 37
+# DOMAIN-SUFFIX: 10
+# TOTAL: 47
 #
-# Scope: Gemini web/mobile, Gemini API, AI Studio, Gemini CLI/Code Assist.
+# Scope: Gemini web/mobile, Gemini API, AI Studio, Gemini CLI/Code Assist, Antigravity App/IDE/CLI.
 # Use before general Google rules. No policy is embedded in this file.
-# Shared Google login, CDN, Cloud and storage domains are deliberately excluded.
-# NotebookLM, Antigravity-specific hosts and other Google AI products are not included.
-# Some Gemini internal endpoints are community-observed and may change.
+# Shared Google login, generic CDN and storage domains are optional below; selected AI Cloud APIs are included.
+# NotebookLM and unrelated Google AI products are not included.
+# Some internal endpoints are community-observed and may change.
 # References:
 # https://manual.nssurge.com/rules/ruleset.html
 # https://ai.google.dev/api
 # https://docs.cloud.google.com/gemini/docs/codeassist/set-up-gemini
 # https://surge.bojin.co/view/google-gemini
+# https://antigravity.google/docs/enterprise/
+# https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector
+# https://git.jeblove.com/zero/clash-rules-antigravity/src/branch/main/README.md
 
 # Gemini web / mobile / legacy Bard
 DOMAIN-SUFFIX,gemini.google.com
@@ -50,6 +53,35 @@ DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,aida.googleapis.com
 DOMAIN,aicode.googleapis.com
 
+# Antigravity App / IDE / CLI - product hosts and dedicated updates
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,antigravity-unleash.goog
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
+DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
+DOMAIN,jetski-webchannel.googleapis.com
+
+# Antigravity - AI orchestration (global / US / EU / mTLS)
+DOMAIN,businessaicode.googleapis.com
+DOMAIN,businessaicode.us.rep.googleapis.com
+DOMAIN,businessaicode.eu.rep.googleapis.com
+DOMAIN,businessaicode.mtls.googleapis.com
+
+# Antigravity - Vertex AI / Gemini Enterprise (shared APIs)
+DOMAIN,aiplatform.googleapis.com
+DOMAIN,aiplatform.us.rep.googleapis.com
+DOMAIN,aiplatform.eu.rep.googleapis.com
+DOMAIN,aiplatform.mtls.googleapis.com
+
+# Antigravity - Discovery Engine (shared APIs)
+DOMAIN,discoveryengine.googleapis.com
+DOMAIN,us-discoveryengine.googleapis.com
+DOMAIN,eu-discoveryengine.googleapis.com
+DOMAIN,discoveryengine.mtls.googleapis.com
+DOMAIN,us-discoveryengine.mtls.googleapis.com
+DOMAIN,eu-discoveryengine.mtls.googleapis.com
+
+# Antigravity also uses the Cloud Code APIs in the Gemini CLI section above.
 # Optional shared dependencies (enable only if needed; they affect other Google apps):
 # DOMAIN,accounts.google.com
 # DOMAIN,oauth2.googleapis.com
@@ -61,3 +93,8 @@ DOMAIN,aicode.googleapis.com
 # DOMAIN,apihub.googleapis.com
 # DOMAIN,lh3.googleusercontent.com
 # DOMAIN,lh5.googleusercontent.com
+# DOMAIN,www.googleapis.com
+# DOMAIN,storage.googleapis.com
+# DOMAIN,edgedl.me.gvt1.com
+# DOMAIN,chromewebstore.google.com
+# DOMAIN,play.googleapis.com
